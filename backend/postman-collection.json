@@ -1,0 +1,815 @@
+{
+  "info": {
+    "_postman_id": "e3f0796e-a8a5-4415-a90a-74f3ea8d66a3",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49990346"
+  },
+  "item": [
+    {
+      "name": "FlatFinder",
+      "item": [
+        {
+          "name": "AUTH",
+          "item": [
+            {
+              "name": "login",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"ricardo@test.com\",\r\n    \"password\": \"aa11..\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "register",
+              "request": {
+                "auth": {
+                  "type": "bearer"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"teste1@test.com\",\r\n    \"password\": \"aa11..\",\r\n    \"firstName\": \"Teste\",\r\n    \"lastName\": \"Teste\",\r\n    \"birthDate\": \"2001-01-01\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/register",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/logout",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "refresh",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/auth/refresh",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "FLATS",
+          "item": [
+            {
+              "name": "Listar TODOS",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats"
+                  ],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "streetName",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "features",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar PRÓPRIOS",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/my-flats",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "my-flats"
+                  ],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "streetName",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "features",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": null,
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar FAVORITOS",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/favorites",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "favorites"
+                  ],
+                  "query": [
+                    {
+                      "key": "city",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "streetName",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "minArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "maxArea",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "features",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": null,
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar ESPECÍFICO",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Criar NOVO",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"title\",\r\n    \"description\": \"descriptio\",\r\n    \"city\": \"Pombal\",\r\n    \"streetName\": \"Rua de\",\r\n    \"streetNumber\": 25,\r\n    \"rentPrice\": 600,\r\n    \"areaSize\": 95,\r\n    \"yearBuilt\": 2024,\r\n    \"features\": [\"AC\", \"Pool\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/flats",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "APAGAR",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ACTIVAR Favorito",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}/favorite",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}",
+                    "favorite"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DESACTIVAR Favorito",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}/favorite",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}",
+                    "favorite"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "upload IMAGEM",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "e2e58185-b14f-42eb-8567-afb73d3aad2e",
+                      "value": null
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}/image?main=true",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}",
+                    "image"
+                  ],
+                  "query": [
+                    {
+                      "key": "main",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ALTERAR dados",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    // \"title\": \"\",\r\n    // \"description\": \"\",\r\n    // \"city\": \"\",\r\n    // \"streetName\": \"\",\r\n    // \"streetNumber\": 0,\r\n    // \"rentPrice\": 0,\r\n    // \"areaSize\": 0,\r\n    // \"yearBuilt\": 0,\r\n    // \"features\": [\"\"]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/flats/{{flatId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "flats",
+                    "{{flatId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "USERS",
+          "item": [
+            {
+              "name": "Listar TODOS",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/users",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": null,
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": null,
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Mostrar Perfil PRÓPRIO",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/users/me",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Mostrar Perfil OUTRO",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/users/{{userId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ALTERAR User",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"\",\r\n    \"lastName\": \"\",\r\n    \"email\": \"\",\r\n    \"role\": \"USER\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users/me",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ALTERAR Admin",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"firstName\": \"\",\r\n    \"lastName\": \"\",\r\n    \"email\": \"\",\r\n    \"role\": \"USER\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{baseURL}}/users/{{userId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "APAGAR",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/users/{{userId}}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "{{userId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "MESSAGES",
+          "item": [
+            {
+              "name": "INBOX ADMIN- todas as threads",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/messages/threads/admin",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "messages",
+                    "threads",
+                    "admin"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": null,
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "INBOX - threads do user",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/messages/threads/",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "messages",
+                    "threads",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": null,
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "MENSAGENS - única Thread",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/messages/{{threadId}}/messages",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "messages",
+                    "{{threadId}}",
+                    "messages"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": null,
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "INIT Thread",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"content\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/messages/{{flatIdThread}}/init",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "messages",
+                    "{{flatIdThread}}",
+                    "init"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "RESPONDER Thread",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"content\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/messages/{{threadId}}/reply",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "messages",
+                    "{{threadId}}",
+                    "reply"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgwZTZlNDU2LWUwODAtNGU3MS04NzVmLWMyOTg3ZmI5ZTdiNyIsInJvbGUiOiJVU0VSIiwidHlwZSI6ImFjY2VzcyIsImlhdCI6MTc2OTk2NTU5MSwiZXhwIjoxNzY5OTY2NDkxfQ.Hus2g1qhO-dJvkDmgmobsZBCsua_mVFJzkqZIXDyIrMI_YxSL6mR0VJvKzDn6UuqOyW4ZlFdYth0N6QbPVEvOUtcBiFvoBvuFJk__avdcC1lxr0YsqcDOkw4qioVTz2qhMo1JbZYx7g0UOQNjioBGjYb4pZeIXD8xQSWNkMCiyhsgb2Ybjr8Wwjbw1PxalszAMVb-uWnvOdBCKJRql3hzGJnQm4LG_Wqf7Gi3YcuG2F9rfebEHlk3plcqUOpFlwVZrHyxOEhsueg0ufaW6BgpqlNKdSBfhx5v1NhMEsfmFKZuXSEn5lFV4xrH3RQnkwkeD1l4CYml1qVdpvilf2S4w",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "flatId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "threadId",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "flatIdThread",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

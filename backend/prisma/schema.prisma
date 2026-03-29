@@ -1,0 +1,135 @@
+datasource db {
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  firstName     String
+  lastName      String 
+  role          Role      @default(USER)
+  birthDate     DateTime
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  myFlats       Flat[]            @relation("Owner")
+  favorites     Favorite[]
+  threadsInit   MessageThread[]   @relation("ParticipantOne")
+  threadsRecv   MessageThread[]   @relation("ParticipantTwo")
+  messages      Message[]
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+}
+
+model RefreshToken {
+  id            String    @id @default(uuid())
+  hashedToken   String
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revoked       Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  expiresAt     DateTime
+}
+
+model Flat {
+  id             String   @id @default(uuid())
+  title          String
+  description    String   @db.Text
+  city           String
+  rentPrice      Float
+  areaSize       Int 
+  streetName     String 
+  streetNumber   String
+  yearBuilt      Int
+  hasAC          Boolean
+  dateAvailable  DateTime @default(now())
+
+  mainImage      String?
+  favoriteCount  Int     @default(0)
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  ownerId        String
+  owner          User  @relation("Owner", fields: [ownerId], references: [id])
+  images         FlatImage[]
+  favoritedBy    Favorite[]
+  threads        MessageThread[]
+  
+  @@index([rentPrice])
+  @@index([createdAt])
+  @@index([city])
+  @@index([dateAvailable])
+}
+
+model FlatImage {
+  id        String    @id @default(uuid())
+  url       String
+  isMain    Boolean   @default(false)
+  metaData  Json      @db.JsonB
+
+  flatId    String
+  flat      Flat      @relation(fields: [flatId], references: [id], onDelete:Cascade)
+  createdAt DateTime  @default(now())
+}
+
+model Favorite {
+  userId  String
+  flatId  String
+  user    User    @relation(fields:[userId], references: [id])
+  flat    Flat    @relation(fields:[flatId], references: [id], onDelete: Cascade)
+
+  @@id([userId, flatId])
+}
+
+model MessageThread {
+  id                  String    @id @default(uuid())
+  flatId              String
+  flat                Flat      @relation(fields: [flatId], references: [id])
+
+  participantOneId    String
+  participantOne      User      @relation("ParticipantOne", fields: [participantOneId], references: [id])
+  
+  participantTwoId    String
+  participantTwo      User      @relation("ParticipantTwo", fields: [participantTwoId], references: [id])
+
+  lastMessageContent  String?   @db.Text
+  lastMessageAt       DateTime  @default(now())
+  unreadCountOne      Int       @default(0)
+  unreadCountTwo      Int       @default(0)
+
+  messages            Message[]
+  updatedAt           DateTime  @updatedAt
+  deletedAt           DateTime?
+
+  @@unique([flatId, participantOneId, participantTwoId])
+  @@index([lastMessageAt(sort: Desc)])
+}
+
+model Message {
+  id          String          @id @default(uuid())
+  content     String          @db.Text
+  createdAt   DateTime        @default(now())
+
+  threadId    String
+  thread      MessageThread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  senderId    String
+  sender      User            @relation(fields: [senderId], references: [id])
+
+  @@index([threadId, createdAt(sort: Desc)])
+}

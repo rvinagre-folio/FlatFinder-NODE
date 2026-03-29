@@ -1,0 +1,38 @@
+services:
+  
+  postgres:
+    image: postgres:15
+    container_name: flatfinder_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: flatfinder
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: flat-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    
+  minio:
+    image: minio/minio
+    container_name: flat-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    restart: unless-stopped
+    volumes:
+      - miniodata:/data
+
+volumes:
+  postgres_data:
+  miniodata:
