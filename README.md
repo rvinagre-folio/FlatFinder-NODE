@@ -42,7 +42,7 @@ This project is structured as a Monorepo containing both the client and server a
 - **Language:** TypeScript
 - **Database:** PostgreSQL with Prisma ORM
 - **Queue & Cache:** Redis + BullMQ
-- **Media Processing:** Sharp (Image manipulation) + AWS S3 SDK
+- **Media Processing:** Sharp (Image manipulation) + MinIO
 - **Validation:** Zod
 
 ---
