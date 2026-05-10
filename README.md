@@ -15,11 +15,6 @@
 
 The platform bridges the communication gap by providing a **built-in, real-time messaging system**, eliminating the need for third-party communication tools during the initial negotiation phase.
 
-### 📸 Screenshots
-*(Note for the developer: Add 2-3 screenshots of your application here. Example: Dashboard, Flat Details, and Chat Window)*
-
-`![Dashboard Preview](./docs/dashboard.png)`
-
 ---
 
 ## ✨ System Highlights
